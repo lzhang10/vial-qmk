@@ -21,7 +21,7 @@ Behavior:
   standard `TG` toggle action does not fire (both press and release are
   consumed by the feature).
 - While armed, keep-set keys keep the mode on: `0`-`9`, numpad `P0`-`P9`,
-  `-`, `+`, `.`. They type from layer n.
+  `-`, `+`, `.`, Backspace, and the arrow keys. They type from layer n.
 - Layer keys (`MO`, `TO`, `TT`, `OSL`, `DF`, PDF) do not affect the mode.
   One-shot layer keys keep their standard behavior.
 - `TG(m)` re-targets the mode to layer m while armed.

@@ -39,6 +39,11 @@ static bool is_num_word_keep_keycode(uint16_t keycode) {
         case KC_MINS:
         case KC_EQL:
         case KC_DOT:
+        case KC_BSPC:
+        case KC_LEFT:
+        case KC_RIGHT:
+        case KC_UP:
+        case KC_DOWN:
             return true;
         default:
             return false;
