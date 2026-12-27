@@ -8,6 +8,23 @@ Then press and hold RESET, then BOOT, then release RESET then BOOT.
 
 copy cheapino_vial.uf2 to the device then eject the volume.
 
+# cosmos (lzhang_cosmos_wired)
+
+Split RP2040 keyboard, ported from `lzhang10-v2` of qmk_firmware.
+The `vial` keymap layer 0 is the QMK `default` keymap (58 keys);
+layers 1-9 start empty. USB VID `0xFEE3`, PID `0x0003`.
+
+```
+keyboards/cosmos/lzhang_cosmos_wired/build.sh
+```
+
+Builds both halves and checks the two UF2s are handedness
+variants of one firmware. The UF2s land in `.build/`:
+`cosmos_lzhang_cosmos_wired_vial.uf2` (left) and
+`cosmos_lzhang_cosmos_wired_vial_right.uf2` (right). See
+`keyboards/cosmos/lzhang_cosmos_wired/readme.md` for flashing.
+The `vial` keymap also sets `NUM_WORD_ENABLE`.
+
 ## Num word (number layer mode)
 
 The vial keymap builds with `NUM_WORD_ENABLE` (set in

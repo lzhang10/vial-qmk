@@ -1,0 +1,3 @@
+VIAL_ENABLE = yes
+VIA_ENABLE = yes
+NUM_WORD_ENABLE = yes
