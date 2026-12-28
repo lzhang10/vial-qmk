@@ -9,7 +9,9 @@ QMK build (`0x0001` / `0x0001`).
 
 ## Vial keymap
 
-`keymaps/vial/` is the only keymap in this tree. Layer 0 is the QMK
+`keymaps/vial/` is the only keymap in this tree. `vial.json`
+uses the KLE layout from `via-cosmotyl-v1.json` (rotations
+included); only the name, VID/PID, and matrix are set here. Layer 0 is the QMK
 `default` keymap (58 keys). Layers 1-9 start empty. Edit layers in
 the browser at https://vial.rocks/ after flashing. The Vial unlock
 combo is the two inner thumb keys, `KC_LSFT` and `KC_RSFT`.
