@@ -22,7 +22,7 @@ Builds both halves and checks the two UF2s are handedness
 variants of one firmware. The UF2s land in `.build/`:
 `cosmos_lzhang_cosmos_wired_vial.uf2` (left) and
 `cosmos_lzhang_cosmos_wired_vial_right.uf2` (right). See
-`keyboards/cosmos/lzhang_cosmos_wired/readme.md` for flashing.
+`keyboards/cosmos/lzhang_cosmos_wired/README.md` for flashing.
 The `vial` keymap also sets `NUM_WORD_ENABLE`.
 
 ## Num word (number layer mode)

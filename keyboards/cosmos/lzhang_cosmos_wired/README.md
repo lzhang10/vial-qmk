@@ -1,4 +1,4 @@
-# lzhang_cosmos_wired
+# cosmos_wired
 
 Cosmos-generated split keyboard (RP2040, Lemon wired microcontrollers),
 ported from `keyboards/cosmos/lzhang_cosmos_wired/` in `lzhang10-v2`
