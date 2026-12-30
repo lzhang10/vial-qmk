@@ -19,8 +19,11 @@ RIGHT=.build/cosmos_lzhang_cosmos_wired_vial_right.uf2
 cd "$(dirname "$0")/../../.."
 
 if [ ! -f lib/chibios/os/common/startup/ARMCMx/compilers/GCC/mk/startup_rp2040.mk ]; then
-    echo "error: lib/chibios submodule is not initialized" >&2
-    echo "run: git submodule update --init" >&2
+    echo "lib/chibios submodule is not initialized; running git submodule update --init" >&2
+    git submodule update --init
+fi
+if [ ! -f lib/chibios/os/common/startup/ARMCMx/compilers/GCC/mk/startup_rp2040.mk ]; then
+    echo "error: lib/chibios submodule is still not initialized after git submodule update --init" >&2
     exit 1
 fi
 
