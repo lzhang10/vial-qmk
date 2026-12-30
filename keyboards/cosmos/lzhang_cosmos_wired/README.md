@@ -23,8 +23,12 @@ keymap code change is needed. See `README.lzhang10.md` at the
 repository root for the num-word behavior.
 
 RGB is mood-only `rgblight` (WS2812, `rainbow_mood`), as in the QMK
-build. The keymap keeps the GP11 relay code that follows the RGB
-value. Per-key RGB is not enabled.
+build. The keymap keeps the GP11 relay code for the Lemon Wired v5
+relay, which is active-high (low on v4). The relay follows
+`rgblight_is_enabled() && rgblight_get_val() > 0`, so the LEDs power
+only while rgblight is on in Vial; the default is off, and the
+on/off and brightness settings persist in EEPROM. Per-key RGB is
+not enabled.
 
 ## Build
 

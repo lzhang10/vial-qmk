@@ -2,11 +2,20 @@
 
 #include "rgblight.h"
 
+// Lemon Wired v5 relay is active-high: GPIO11 high engages the LED
+// power relay. Lemon v4 is inverted (low to engage).
 #define RELAY_PIN 11
-#define RELAY_ON 0
-#define RELAY_OFF 1
+#define RELAY_ON 1
+#define RELAY_OFF 0
 
 bool last_led_state;
+
+// Power the LEDs only when rgblight is enabled and brighter than zero.
+// The enable check matters: Vial's effect-Off clears enable but leaves
+// val untouched, so a val-only test would keep the relay powered.
+static bool rgblight_leds_wanted(void) {
+    return rgblight_is_enabled() && rgblight_get_val() > 0;
+}
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [0] = LAYOUT(
@@ -113,13 +122,13 @@ KC_NO,KC_NO,KC_NO,KC_NO
 
 
 void keyboard_post_init_user(void) {
-    last_led_state = rgblight_get_val() > 0 ? RELAY_ON : RELAY_OFF;
+    last_led_state = rgblight_leds_wanted() ? RELAY_ON : RELAY_OFF;
     gpio_set_pin_output(RELAY_PIN);
     gpio_write_pin(RELAY_PIN, last_led_state);
 }
 
 void housekeeping_task_user(void) {
-    bool leds_on = rgblight_get_val() > 0 ? RELAY_ON : RELAY_OFF;
+    bool leds_on = rgblight_leds_wanted() ? RELAY_ON : RELAY_OFF;
     if (leds_on != last_led_state) {
         last_led_state = leds_on;
         gpio_write_pin(RELAY_PIN, leds_on);
