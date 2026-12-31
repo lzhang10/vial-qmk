@@ -519,7 +519,16 @@ static void rgblight_handlers_slave(matrix_row_t master_matrix[], matrix_row_t s
     split_shared_memory_unlock();
 
     if (rgblight_sync.status.change_flags != 0) {
+        bool persist_mode = (rgblight_sync.status.change_flags & RGBLIGHT_STATUS_CHANGE_MODE) != 0;
         rgblight_update_sync(&rgblight_sync, false);
+        if (persist_mode) {
+            // Persist enable/mode to the slave's own EEPROM too.
+            // Otherwise the slave reboots from its stale config and
+            // briefly lights the LEDs until the next sync arrives.
+            // Only mode changes persist here; HSV syncs stay RAM-only
+            // so brightness slider drags do not wear the slave EEPROM.
+            eeconfig_update_rgblight_current();
+        }
     }
 }
 
